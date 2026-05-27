@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Know your bible 📖</title>
+  <!-- Shared stylesheet for the home page -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">Know your bible 📖</div>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+
+      <div class="dropdown">
+        <button type="button" class="dropdown-btn" id="testamentToggle">Testament ▾</button>
+        <div class="dropdown-content" id="testamentMenu">
+          <button type="button" class="menu-item testament-item" data-testament="All">All</button>
+          <button type="button" class="menu-item testament-item" data-testament="Old Testament">Old Testament</button>
+          <button type="button" class="menu-item testament-item" data-testament="New Testament">New Testament</button>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <button type="button" class="dropdown-btn" id="bookToggle">Books ▾</button>
+        <div class="dropdown-content" id="bookMenu">
+          <button type="button" class="menu-item book-item" data-book="All">All Books</button>
+          <button type="button" class="menu-item book-item" data-book="Genesis">Genesis</button>
+          <button type="button" class="menu-item book-item" data-book="Exodus">Exodus</button>
+          <button type="button" class="menu-item book-item" data-book="1 Samuel">1 Samuel</button>
+          <button type="button" class="menu-item book-item" data-book="Esther">Esther</button>
+          <button type="button" class="menu-item book-item" data-book="Luke">Luke</button>
+          <button type="button" class="menu-item book-item" data-book="Acts">Acts</button>
+        </div>
+      </div>
+
+      <a href="about.html">About Us</a>
+      <a href="login.html" id="authLink">Login</a>
+    </nav>
+
+    <!-- Search bar used to filter stories by title, character, or book -->
+    <input
+      type="text"
+      id="searchInput"
+      class="search-bar"
+      placeholder="Search by story, character, book..."
+    />
+  </header>
+
+  <main class="home-container">
+    <!-- Featured story of the day section -->
+    <section class="hero-card">
+      <div class="hero-text">
+        <span class="section-tag">Story of the Day</span>
+        <h1 id="storyOfDayTitle">Loading...</h1>
+        <p id="storyOfDayDescription"></p>
+        <a id="storyOfDayLink" class="primary-btn" href="#">Read Story</a>
+      </div>
+      <img id="storyOfDayImage" class="hero-image" src="" alt="Story of the Day" />
+    </section>
+
+    <!-- Place to show active filters and result counts -->
+    <section class="toolbar-section">
+      <p id="resultsTitle" class="results-title"></p>
+    </section>
+
+    <!-- Saved bookmarks visible to logged-in users -->
+    <section class="favorites-section">
+      <div class="section-header">
+        <h2>Bookmarked Stories</h2>
+        <button type="button" id="clearBookmarksBtn" class="small-btn">Clear All</button>
+      </div>
+
+      <div id="favoritesGrid" class="card-grid small-grid"></div>
+      <p id="favoritesEmpty" class="empty-inline">No bookmarked stories yet.</p>
+      <p id="bookmarkLoginHint" class="empty-inline"></p>
+    </section>
+
+    <!-- Main library of available Bible story cards -->
+    <section>
+      <div class="section-header">
+        <h2>All Bible Stories</h2>
+      </div>
+
+      <div id="cardGrid" class="card-grid"></div>
+
+      <div id="emptyState" class="empty-state" style="display: none;">
+        <h3>No stories found</h3>
+        <p>Try a different search, testament, or book.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

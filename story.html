@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bible Story</title>
+  <!-- Shared stylesheet for the story viewer page -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header with back navigation and top links -->
+  <header class="topbar">
+    <a href="index.html" class="back-link">← Back to stories</a>
+    <div class="logo">📖 Bible Stories Hub</div>
+    <nav class="nav-links">
+      <a href="about.html" class="about-link">About Us</a>
+      <a href="login.html" id="authLink">Login</a>
+    </nav>
+  </header>
+
+  <main class="story-page">
+    <!-- Story hero panel containing image and metadata -->
+    <section class="story-hero">
+      <img id="storyImage" src="" alt="Story cover" class="story-cover" />
+
+      <div class="story-meta">
+        <span id="storyTag" class="story-label"></span>
+        <h1 id="storyTitle">Story Title</h1>
+        <p id="storyDescription">Story description goes here.</p>
+
+        <div class="meta-list">
+          <p><strong>Testament:</strong> <span id="storyTestament"></span></p>
+          <p><strong>Book:</strong> <span id="storyBook"></span></p>
+          <p><strong>Main Characters:</strong> <span id="storyCharacters"></span></p>
+          <p><strong>Verse Reference:</strong> <span id="storyVerse"></span></p>
+        </div>
+
+        <button type="button" id="bookmarkBtn" class="primary-btn bookmark-btn">☆ Bookmark Story</button>
+        <p id="bookmarkMessage" class="bookmark-message"></p>
+      </div>
+    </section>
+
+    <!-- Mode tabs for switching between read, audio, and video content -->
+    <section class="mode-buttons">
+      <button type="button" class="mode-btn active" data-mode="read">Read</button>
+      <button type="button" class="mode-btn" data-mode="audio">Listen & Read</button>
+      <button type="button" class="mode-btn" data-mode="video">Watch</button>
+    </section>
+
+    <!-- Container for the story content panels and quiz -->
+    <section class="story-content-box">
+      <div id="readMode" class="mode-panel active">
+        <h2>Read Story</h2>
+        <p id="storyText"></p>
+
+        <div class="quiz-box">
+          <h3>Story Quiz</h3>
+          <p class="quiz-progress" id="quizProgress"></p>
+
+          <div id="quizContainer"></div>
+
+          <div id="quizFeedback" class="quiz-feedback"></div>
+          <div id="quizScore" class="quiz-score"></div>
+
+          <div class="quiz-next-row">
+            <button type="button" id="nextQuestionBtn" class="quiz-action-btn" style="display: none;">
+              Next Question
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="audioMode" class="mode-panel">
+        <h2>Listen & Read</h2>
+
+        <!-- Audio player for narrated story content -->
+        <audio id="storyAudio" controls>
+          <source id="audioSource" src="" type="audio/mpeg" />
+          Your browser does not support audio.
+        </audio>
+
+        <div class="transcript-box">
+          <h3>Transcript</h3>
+          <p id="storyTranscript"></p>
+        </div>
+      </div>
+
+      <div id="videoMode" class="mode-panel">
+        <h2>Watch Video</h2>
+
+        <video id="storyVideo" controls>
+          <source id="videoSource" src="" type="video/mp4" />
+          Your browser does not support video.
+        </video>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
